@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pencil, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { revealProfile } from '../lib/profile-seal';
+import { loadProfileBadges } from '../lib/profile-badges';
 import type { Profile } from '../lib/types';
 import type { VerificationState } from '../lib/verification';
 import type { PresenceStatus } from '../lib/presence-model';
@@ -85,7 +86,14 @@ export function ProfileCard({
       return;
     }
     setFailed(false);
-    setProfile(await revealProfile(data as Profile));
+    const opened = await revealProfile(data as Profile);
+    try {
+      opened.badges = await loadProfileBadges(userId);
+    } catch {
+      // A badge lookup failure must not make an otherwise readable profile fail.
+      opened.badges = [];
+    }
+    setProfile(opened);
   }, [userId]);
 
   useEffect(() => {

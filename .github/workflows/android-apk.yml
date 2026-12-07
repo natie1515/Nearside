@@ -43,10 +43,10 @@ jobs:
           VITE_REVENUECAT_ANDROID_KEY: ${{ secrets.VITE_REVENUECAT_ANDROID_KEY }}
         run: |
           {
-            printf 'VITE_SUPABASE_URL=%s\\n' "$VITE_SUPABASE_URL"
-            printf 'VITE_SUPABASE_ANON_KEY=%s\\n' "$VITE_SUPABASE_ANON_KEY"
-            printf 'VITE_ONESIGNAL_APP_ID=%s\\n' "$VITE_ONESIGNAL_APP_ID"
-            printf 'VITE_REVENUECAT_ANDROID_KEY=%s\\n' "$VITE_REVENUECAT_ANDROID_KEY"
+            printf 'VITE_SUPABASE_URL=%s\n' "$VITE_SUPABASE_URL"
+            printf 'VITE_SUPABASE_ANON_KEY=%s\n' "$VITE_SUPABASE_ANON_KEY"
+            printf 'VITE_ONESIGNAL_APP_ID=%s\n' "$VITE_ONESIGNAL_APP_ID"
+            printf 'VITE_REVENUECAT_ANDROID_KEY=%s\n' "$VITE_REVENUECAT_ANDROID_KEY"
           } > .env
       - name: Install dependencies
         run: npm ci

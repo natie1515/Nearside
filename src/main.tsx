@@ -49,6 +49,9 @@ if (isMobileNative()) {
 const root = createRoot(document.getElementById('root')!);
 
 if (supabaseConfigError) {
+  root.render(<DemoApp />);
+  /* Demo mode uses in-memory sample data only; no Supabase project is needed. */
+  /*
   root.render(
     <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: 24, background: '#1d242c', color: '#fff', fontFamily: 'system-ui, sans-serif' }}>
       <div style={{ maxWidth: 420, textAlign: 'center' }}>
@@ -58,6 +61,7 @@ if (supabaseConfigError) {
       </div>
     </div>
   );
+  */
 } else {
   root.render(
     <StrictMode>

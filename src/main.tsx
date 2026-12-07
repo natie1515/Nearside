@@ -46,8 +46,21 @@ if (isMobileNative()) {
   registerAuthLinkHandler();
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+const root = createRoot(document.getElementById('root')!);
+
+if (supabaseConfigError) {
+  root.render(
+    <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: 24, background: '#1d242c', color: '#fff', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ maxWidth: 420, textAlign: 'center' }}>
+        <h1 style={{ fontSize: 22, fontWeight: 700 }}>Nearside necesita configuración</h1>
+        <p style={{ marginTop: 12, lineHeight: 1.6 }}>{supabaseConfigError}</p>
+        <p style={{ marginTop: 12, opacity: .8, lineHeight: 1.6 }}>En GitHub → Settings → Secrets and variables → Actions, agrega los secretos VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. Después vuelve a compilar el APK.</p>
+      </div>
+    </div>
+  );
+} else {
+  root.render(
+    <StrictMode>
     {/* Outermost: a crash inside ToastProvider itself must still be caught. */}
     <ErrorBoundary>
       <ToastProvider>
@@ -58,4 +71,5 @@ createRoot(document.getElementById('root')!).render(
       </ToastProvider>
     </ErrorBoundary>
   </StrictMode>
-);
+  );
+}

@@ -17,6 +17,8 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import './index.css';
 import { isMobileNative } from './lib/platform';
+import { supabaseConfigError } from './lib/supabase';
+import { DemoApp } from './components/DemoApp';
 
 // Outside React: the wake watchdog and the socket-health poll are one
 // per-document concern, not per-mount, and they have to survive StrictMode's

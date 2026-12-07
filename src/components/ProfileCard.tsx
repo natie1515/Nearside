@@ -7,6 +7,7 @@ import type { VerificationState } from '../lib/verification';
 import type { PresenceStatus } from '../lib/presence-model';
 import { formatLastSeen } from '../lib/time';
 import { Avatar } from './Avatar';
+import { ProfileBadges } from './ProfileBadges';
 import { avatarSrc } from '../lib/avatar-url';
 import { Modal } from './Modal';
 import { StatusDot, presenceLabels } from './StatusDot';
@@ -109,7 +110,7 @@ export function ProfileCard({
         </button>
 
         <div className="min-w-0">
-          <p className="text-title font-semibold wrap-break-word">{profile.display_name}</p>
+          <div className="flex flex-wrap items-center justify-center gap-2"><p className="text-title font-semibold wrap-break-word">{profile.display_name}</p><ProfileBadges badges={profile.badges} size="md" /></div>
           {/* Presence, not a second copy of the header's status line: the
               header is behind this card and cannot be read while it is open. */}
           <p className="mt-0.5 flex items-center justify-center gap-1.5 text-meta text-muted">

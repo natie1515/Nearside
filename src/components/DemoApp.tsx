@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BadgeCheck, Crown, Code2, Shield, Sparkles, Send, Plus, Search, MessageCircle, CircleUserRound, Camera, Phone, Video, ArrowLeft } from 'lucide-react';
+import { Send, Plus, Search, MessageCircle, CircleUserRound, Phone, Video, ArrowLeft } from 'lucide-react';
 import { ProfileBadges, type ProfileBadgeKind } from './ProfileBadges';
 
 type DemoMessage = { id: number; from: 'me' | 'them'; text: string; time: string };

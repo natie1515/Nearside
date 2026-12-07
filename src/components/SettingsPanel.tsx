@@ -49,7 +49,7 @@ type Section =
 
 /** The page titles, as message keys — the strings themselves are looked up at
  *  render, so the header follows a language change without a remount. */
-const TITLES: Record<Section, MessageKey> = {
+const TITLES: Record<Exclude<Section, 'adminBadges'>, MessageKey> = {
   profile: 'settings.profile',
   notifications: 'settings.notifications',
   calls: 'settings.calls',

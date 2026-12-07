@@ -50,6 +50,8 @@ jobs:
           } > .env
       - name: Install dependencies
         run: npm ci
+      - name: Typecheck TypeScript
+        run: npm run typecheck
       - name: Build and sync native Android app
         run: npm run android:sync
       - name: Build debug APK

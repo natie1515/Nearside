@@ -4,12 +4,15 @@ import { retryDelayMs, withReadSlot, worthAttempting } from './net-queue';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    'Missing Supabase environment variables. Copy .env.example to .env and set ' +
-      'VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
-  );
-}
+/**
+ * Vite replaces these at build time. Do not throw during module evaluation:
+ * that happens before React mounts and leaves the Android WebView on a blank
+ * screen. main.tsx uses this message to render a visible setup error instead.
+ */
+export const supabaseConfigError =
+  !supabaseUrl || !supabaseAnonKey
+    ? 'Faltan VITE_SUPABASE_URL y/o VITE_SUPABASE_ANON_KEY en la compilación.'
+    : null;
 
 /** Cap on a read. Without one a request over a stalled tunnel hangs forever —
  *  the connection is neither open enough to answer nor closed enough to fail,
@@ -103,7 +106,9 @@ const resilientFetch: typeof fetch = async (input, init) => {
   });
 };
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+export const supabase = createClient(
+  supabaseUrl || 'https://missing-config.nearside.invalid',
+  supabaseAnonKey || 'missing-supabase-anon-key', {
   auth: {
     persistSession: true,
     autoRefreshToken: true,

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import { Session } from '@supabase/supabase-js';
 import { Profile } from '../lib/types';
 import { Avatar } from './Avatar';
@@ -16,9 +17,11 @@ import {
   Palette,
   PhoneCall,
   Users,
+  ShieldCheck,
 } from 'lucide-react';
 import { Card, NavRow, SettingsPage } from './settings/SettingsUi';
 import { ProfilePage } from './settings/ProfilePage';
+import { AdminBadgesPage } from './settings/AdminBadgesPage';
 import { NotificationsPage } from './settings/NotificationsPage';
 import { CallsPage } from './settings/CallsPage';
 import { PrivacyPage } from './settings/PrivacyPage';
@@ -41,7 +44,8 @@ type Section =
   | 'language'
   | 'storage'
   | 'about'
-  | 'account';
+  | 'account'
+  | 'adminBadges';
 
 /** The page titles, as message keys — the strings themselves are looked up at
  *  render, so the header follows a language change without a remount. */
@@ -104,13 +108,21 @@ export function SettingsPanel({
   // Whether the list is showing because a page was just left, which is the
   // one time it should slide back in rather than simply be there.
   const [returned, setReturned] = useState(false);
+  const [canManageBadges, setCanManageBadges] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void supabase.rpc('is_badge_admin').then(({ data, error }) => {
+      if (active && !error) setCanManageBadges(data === true);
+    });
+    return () => { active = false; };
+  }, [session.user.id]);
   const t = useT();
   const locale = useLocale();
 
   if (section) {
     return (
       <SettingsPage
-        title={t(TITLES[section])}
+        title={section === 'adminBadges' ? 'Administrar insignias' : t(TITLES[section as Exclude<Section, 'adminBadges'>])}
         onBack={() => {
           setSection(null);
           setReturned(true);
@@ -126,6 +138,7 @@ export function SettingsPanel({
         {section === 'language' && <LanguagePage />}
         {section === 'storage' && <StoragePage />}
         {section === 'about' && <AboutPage />}
+        {section === 'adminBadges' && <AdminBadgesPage />}
         {section === 'account' && (
           <AccountPage
             session={session}
@@ -208,6 +221,14 @@ export function SettingsPanel({
       </Card>
 
       <Card>
+        {canManageBadges && (
+          <NavRow
+            icon={ShieldCheck}
+            label="Administrar insignias"
+            hint="Verificar cuentas y gestionar rangos"
+            onClick={() => setSection('adminBadges')}
+          />
+        )}
         <NavRow
           icon={Users}
           label={t('settings.accounts')}

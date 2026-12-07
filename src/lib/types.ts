@@ -7,6 +7,8 @@ export interface Profile {
   bio?: string | null;
   avatar_url?: string | null;
   last_seen_at?: string | null;
+  /** Public profile marks, populated by the profile-badges data layer. */
+  badges?: import('../components/ProfileBadges').ProfileBadgeKind[];
 }
 
 export interface Friendship {

@@ -28,20 +28,30 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Validate required Supabase secrets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$VITE_SUPABASE_URL" || { echo "::error::Missing GitHub secret VITE_SUPABASE_URL"; exit 1; }
+          test -n "$VITE_SUPABASE_ANON_KEY" || { echo "::error::Missing GitHub secret VITE_SUPABASE_ANON_KEY"; exit 1; }
       - name: Create app environment
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_ONESIGNAL_APP_ID: ${{ secrets.VITE_ONESIGNAL_APP_ID }}
+          VITE_REVENUECAT_ANDROID_KEY: ${{ secrets.VITE_REVENUECAT_ANDROID_KEY }}
         run: |
           {
-            echo "VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}"
-            echo "VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}"
-            echo "VITE_ONESIGNAL_APP_ID=${{ secrets.VITE_ONESIGNAL_APP_ID }}"
-            echo "VITE_REVENUECAT_ANDROID_KEY=${{ secrets.VITE_REVENUECAT_ANDROID_KEY }}"
+            printf 'VITE_SUPABASE_URL=%s\\n' "$VITE_SUPABASE_URL"
+            printf 'VITE_SUPABASE_ANON_KEY=%s\\n' "$VITE_SUPABASE_ANON_KEY"
+            printf 'VITE_ONESIGNAL_APP_ID=%s\\n' "$VITE_ONESIGNAL_APP_ID"
+            printf 'VITE_REVENUECAT_ANDROID_KEY=%s\\n' "$VITE_REVENUECAT_ANDROID_KEY"
           } > .env
       - name: Install dependencies
         run: npm ci
-      - name: Build web app
-        run: npm run build
-      - name: Sync Android project
-        run: npx cap sync android
+      - name: Build and sync native Android app
+        run: npm run android:sync
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
